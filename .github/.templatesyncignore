@@ -1,12 +1,3 @@
-.github/workflows/ci.yml
-.github/workflows/lint-oas.yml
-.github/workflows/repo-sync.yaml
-scripts/generate-step-summary.js
-scripts/containers-start.sh
-scripts/containers-stop.sh
-scripts/specs-verify.sh
-scripts/oas-lint-resolved.sh
-scripts/oas-lint.sh
-scripts/oas-resolve.sh
-README.md
-cucumber.js
+:!workflows/repo-sync.yaml
+:!workflows/lint-oas.yaml
+*
