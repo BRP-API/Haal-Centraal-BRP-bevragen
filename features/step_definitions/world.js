@@ -119,7 +119,6 @@ class World {
             ['verblijfhistorie', 'brphistorie']
         ]);
 
-        this.context.gezagDataPath = './test-data/GezagMock/test-data.json';
         this.context.logFileToAssert = './test-data/logs/brp-proxy.json';
         this.context.downstreamApiDataPath = './test-data/DownstreamApi';
 

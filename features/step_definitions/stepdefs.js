@@ -4,12 +4,14 @@ const { setWorldConstructor, setDefaultTimeout, Before, After, AfterAll, AfterSt
 const { valideer200Response, valideerProblemDetailsResponse } = require('./responseHelpers');
 const { rollbackSqlStatements } = require('./postgresqlHelpers');
 const { rollback } = require('./postgresqlHelpers-2');
+const { resetGezagStubs } = require('./gezag-wiremock');
 const fs = require('node:fs');
 
 setWorldConstructor(World);
 
 // https://github.com/cucumber/cucumber-js/blob/main/docs/support_files/timeouts.md
-setDefaultTimeout(30000);
+// overschrijfbaar via CUCUMBER_STEP_TIMEOUT_MS, bijv. voor @skip-verify scenario's met een trage gezag API
+setDefaultTimeout(Number(process.env.CUCUMBER_STEP_TIMEOUT_MS) || 30000);
 
 function persoonAanduidingenVerwijderen(personen) {
     if(personen) {
@@ -110,6 +112,10 @@ After(async function() {
 
     rollbackTempfiles(this.context);
 
+    if (this.context.gezag !== undefined || this.context.gezagDelayInMs !== undefined) {
+        await resetGezagStubs();
+    }
+
     await assertExpectedLogLines(this.context, globalThis.logger, globalThis.scenario);
 });
 
@@ -123,9 +129,6 @@ async function rollbackDbChanges(context, pool) {
 }
 
 function rollbackTempfiles(context) {
-    if(context.gezag !== undefined) {
-        fs.writeFileSync(context.gezagDataPath, JSON.stringify([], null, '\t'));
-    }
     if(context.downstreamApiResponseHeaders !== undefined){
         fs.writeFileSync(context.downstreamApiDataPath + '/response-headers.json', JSON.stringify({}, null, '\t'));
     }

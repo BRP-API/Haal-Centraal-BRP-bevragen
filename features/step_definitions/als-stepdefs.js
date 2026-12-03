@@ -3,6 +3,7 @@ const fsPromises = require('node:fs/promises');
 const { executeSqlStatements } = require('./postgresqlHelpers');
 const { execute } = require('./postgresqlHelpers-2');
 const { generateSqlStatementsFrom } = require('./sqlStatementsFactory');
+const { registreerGezagStub } = require('./gezag-wiremock');
 const { objectToDataTable, mapDataTableToEntiteit } = require('./dataTableFactory');
 const { getAdres,
         getPersoon,
@@ -234,9 +235,7 @@ async function writeFileSync(filePath, data) {
 }
 
 async function writeContextDataToFiles(context) {
-    if(context.gezag !== undefined) {
-        await writeFileSync(context.gezagDataPath, JSON.stringify(context.gezag, null, '\t'));
-    }
+    await registreerGezagStub(context);
     if(context.downstreamApiResponseHeaders !== undefined) {
         await writeFileSync(context.downstreamApiDataPath + '/response-headers.json',
                          JSON.stringify(context.downstreamApiResponseHeaders[0], null, '\t'));
