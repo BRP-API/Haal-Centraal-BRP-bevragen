@@ -39,7 +39,7 @@ function configureSqlSettings(context) {
 function configureOAuthSettings(context) {
     context.oAuth = {
         enable: false,
-        accessTokenUrl: 'http://identityserver:6000/connect/token',
+        accessTokenUrl: 'http://localhost:8081/realms/brp-api/protocol/openid-connect/token',
         clients:[
             {
                 afnemerID: '000008',
@@ -119,7 +119,6 @@ class World {
             ['verblijfhistorie', 'brphistorie']
         ]);
 
-        this.context.gezagDataPath = './test-data/GezagMock/test-data.json';
         this.context.logFileToAssert = './test-data/logs/brp-proxy.json';
         this.context.downstreamApiDataPath = './test-data/DownstreamApi';
 

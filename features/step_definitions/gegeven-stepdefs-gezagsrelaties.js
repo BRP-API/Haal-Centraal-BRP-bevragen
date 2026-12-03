@@ -194,3 +194,7 @@ Given('het gezag is in onderzoek', function () {
    let gezag = persoon.gezag.at(-1);
     gezag.inOnderzoek = true;
 });
+
+Given('de gezag API reageert pas na {int} seconden', function (seconden) {
+    this.context.gezagDelayInMs = seconden * 1000;
+});
